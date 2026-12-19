@@ -280,16 +280,20 @@ test.describe("pressing", { tag: "@enhancement" }, () => {
     await openDrawer(page)
     await waitForRest(page)
     const list = page.getByRole("list", { name: "Activity" })
-    const point = await list.evaluate((el) => {
-      const bottom = el.getBoundingClientRect().bottom
+    await list.evaluate((el) => {
       const items = [...el.querySelectorAll("li")]
       items.forEach((item) => (item.tabIndex = 0))
-      const edge = items.find((item) => {
-        const box = item.getBoundingClientRect()
-        return box.top < bottom - 4 && box.bottom > bottom
-      })!
-      const box = edge.getBoundingClientRect()
-      return { x: box.left + box.width / 2, y: bottom - 2 }
+      const edge = items[5].getBoundingClientRect()
+      el.style.flex = "none"
+      el.style.height = `${edge.top + edge.height / 2 - el.getBoundingClientRect().top}px`
+    })
+    await waitForRest(page)
+    const point = await list.evaluate((el) => {
+      const edge = el.querySelectorAll("li")[5].getBoundingClientRect()
+      return {
+        x: edge.left + edge.width / 2,
+        y: el.getBoundingClientRect().bottom - 2,
+      }
     })
     await page.mouse.move(point.x, point.y)
     await page.mouse.down()
