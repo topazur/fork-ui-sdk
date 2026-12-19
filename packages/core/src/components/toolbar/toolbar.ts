@@ -237,7 +237,7 @@ function toolbarApiBody(
     // the arrows' reach.
     move: (event, { from, items, rtl }) => {
       const step = stepFor(event.key, orientation(), rtl)
-      if (step === undefined) {
+      if (step === undefined || event.ctrlKey || event.metaKey) {
         return
       }
       const shown = items.filter((item) => item === from || rendered(item.el))

@@ -23,9 +23,13 @@ test("arrow keys skip buttons the page hides", async () => {
     ),
   ]
   await Promise.resolve()
-  const press = (el: HTMLElement, key: string) =>
-    el.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }))
+  const press = (el: HTMLElement, key: string, ctrlKey = false) =>
+    el.dispatchEvent(
+      new KeyboardEvent("keydown", { key, ctrlKey, bubbles: true })
+    )
   buttons[0].focus()
+  press(buttons[0], "ArrowRight", true)
+  expect(document.activeElement).toBe(buttons[0])
   press(buttons[0], "ArrowRight")
   expect(document.activeElement).toBe(buttons[3])
   press(buttons[3], "ArrowLeft")
