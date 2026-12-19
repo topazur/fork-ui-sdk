@@ -824,7 +824,7 @@ function createListboxEngine(
       listedItems = items
       // The pointer is already on the item, and scrolling would slide the
       // next one under it.
-      reveal(el, focus, rerendering, !(event && "button" in event))
+      reveal(el, focus, rerendering, event?.type !== "pointermove")
     }
   }
 

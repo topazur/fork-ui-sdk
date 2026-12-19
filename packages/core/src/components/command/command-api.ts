@@ -135,7 +135,7 @@ function commandApiBody(
     }
     if (why) {
       pointerAsk =
-        why.event && "button" in why.event ? { key, event: why.event } : null
+        why.event?.type === "pointermove" ? { key, event: why.event } : null
       const changed = change("value", key, {
         reason: why.reason,
         event: why.event,
