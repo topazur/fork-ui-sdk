@@ -3,6 +3,8 @@ import { afterEach, expect, test, vi } from "vitest"
 import { bind } from "../src/foundation/kernel/part"
 import { menu } from "./menu-parts"
 
+Element.prototype.scrollIntoView ??= () => {}
+
 afterEach(() => {
   vi.unstubAllGlobals()
   document.body.replaceChildren()

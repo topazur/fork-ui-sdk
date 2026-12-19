@@ -1222,10 +1222,11 @@ function createPopupLayer<
       // open a nested popup rendered elsewhere, which takes focus.
       requestAnimationFrame(() => {
         const active = activeElement()
+        const trigger = options.trigger()
         const inside =
           !!shown &&
           !!active &&
-          active !== options.trigger() &&
+          !(trigger && composedContains(trigger, active)) &&
           (composedContains(shown.el, active) ||
             (!!layer && layerContains(layer, active)))
         if (!inside) {
